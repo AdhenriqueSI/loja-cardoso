@@ -1,10 +1,9 @@
 title: Loja Cardoso
 description: Smartphones, computadores, games, áudio, instrumentos musicais, bicicletas e carros elétricos para crianças em Cabo Verde.
 lang: pt
-# Enquanto o site está em adhenriquesi.github.io/loja-cardoso, o baseurl é "/loja-cardoso".
-# Quando o domínio lojacardoso.cv apontar para aqui, muda para baseurl: "" e url: "https://lojacardoso.cv".
-baseurl: "/loja-cardoso"
-url: "https://adhenriquesi.github.io"
+# O site está no domínio próprio lojacardoso.cv (ficheiro CNAME).
+baseurl: ""
+url: "https://lojacardoso.cv"
 timezone: Atlantic/Cape_Verde
 
 collections:

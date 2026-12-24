@@ -9,4 +9,4 @@ Site de vitrine da Loja Cardoso, feito com Jekyll e publicado no GitHub Pages.
 
 Produtos com "Mostrar na loja" desligado não aparecem no catálogo, mas a página continua a abrir por link.
 
-Quando o domínio lojacardoso.cv apontar para aqui, mudar em `_config.yml`: `baseurl: ""` e `url: "https://lojacardoso.cv"`.
+O site está em https://lojacardoso.cv (ficheiro `CNAME`; `baseurl: ""` e `url: "https://lojacardoso.cv"` em `_config.yml`).
