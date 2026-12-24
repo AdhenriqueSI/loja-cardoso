@@ -1,33 +1,88 @@
 ---
 layout: default
 ---
+{%- assign loja = site.data.loja -%}
 {%- assign todos = site.produtos | where: "visivel", true | sort: "ordem" -%}
 {%- assign destaques = todos | where: "destaque", true -%}
+
 <section class="hero">
-  <h1>{{ site.data.loja.nome }}</h1>
-  <p>{{ site.data.loja.slogan }}</p>
-  <div class="pesquisa">
-    <input id="q" type="search" placeholder="Procurar produtos…" autocomplete="off" aria-label="Procurar produtos">
+  <div class="wrap hero-in">
+    <div class="hero-texto">
+      <span class="hero-pill">{{ todos.size }} produtos · {{ site.data.categorias.size }} categorias</span>
+      <h1>{{ loja.nome }}</h1>
+      <p class="hero-frase">{{ loja.slogan }}</p>
+      <div class="hero-botoes">
+        <a class="btn btn-verde btn-grande" href="#catalogo">Ver produtos</a>
+        {% include whatsapp.html texto="Falar connosco" titulo="" link="" classe="btn btn-vidro btn-grande" %}
+      </div>
+    </div>
+    <div class="hero-colagem" aria-hidden="true">
+      {%- assign hero_cats = "Games & Acessórios|Carros Elétricos|Instrumentos" | split: "|" -%}
+      {%- for hc in hero_cats -%}
+        {%- assign hp = todos | where: "categoria", hc | first -%}
+        {%- if hp and hp.imagens.size > 0 %}
+        <a class="hero-foto hero-foto-{{ forloop.index }}" href="{{ hp.url | relative_url }}" tabindex="-1">
+          <img src="{{ hp.imagens[0] | relative_url }}" alt="">
+          <span>{% include preco.html v=hp.preco %}</span>
+        </a>
+        {%- endif -%}
+      {%- endfor %}
+    </div>
+  </div>
+  <svg class="hero-onda" viewBox="0 0 1440 80" preserveAspectRatio="none" aria-hidden="true"><path fill="currentColor" d="M0 50c240 40 480 40 720 10s480-40 720 0v20H0z"/></svg>
+</section>
+
+<section class="wrap secao">
+  <div class="secao-topo">
+    <h2>Compre por categoria</h2>
+  </div>
+  <div class="cats-grelha">
+    {%- for c in site.data.categorias %}
+    {%- assign lista = todos | where: "categoria", c -%}
+    {%- if lista.size > 0 %}
+    {%- assign cp = lista | first %}
+    <a class="cat-cartao" href="?cat={{ c | url_encode }}#catalogo" data-cat="{{ c }}">
+      <div class="cat-img">{% if cp.imagens.size > 0 %}<img src="{{ cp.imagens[0] | relative_url }}" alt="" loading="lazy">{% endif %}</div>
+      <div class="cat-info"><strong>{{ c }}</strong><span>{{ lista.size }} produtos</span></div>
+    </a>
+    {%- endif %}
+    {%- endfor %}
   </div>
 </section>
 
 {%- if destaques.size > 0 %}
-<section id="destaques">
-  <h2>Em destaque</h2>
-  <div class="grelha">{% for p in destaques %}{% include card.html p=p %}{% endfor %}</div>
+<section class="wrap secao" id="destaques">
+  <div class="secao-topo"><h2>Em destaque</h2></div>
+  <div class="grelha">{% for p in destaques %}{% include card.html p=p i=forloop.index %}{% endfor %}</div>
 </section>
 {%- endif %}
 
-<div class="chips" role="tablist">
-  <button class="chip ativo" data-cat="">Todos</button>
-  {%- for c in site.data.categorias %}
-  {%- assign n = todos | where: "categoria", c | size %}
-  {%- if n > 0 %}<button class="chip" data-cat="{{ c }}">{{ c }} <span>{{ n }}</span></button>{% endif %}
-  {%- endfor %}
-</div>
-
-<p class="contagem" id="contagem">{{ todos.size }} produtos</p>
-<div class="grelha" id="catalogo">
-  {%- for p in todos %}{% include card.html p=p %}{% endfor %}
-</div>
-<p class="vazio" id="vazio" hidden>Nenhum produto encontrado.</p>
+<section class="wrap secao" id="catalogo">
+  <div class="secao-topo">
+    <h2 id="titulo-catalogo">Todos os produtos</h2>
+    <p class="contagem" id="contagem">{{ todos.size }} produtos</p>
+  </div>
+  <div class="ferramentas">
+    <label class="pesquisa">
+      <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M10 2a8 8 0 0 1 6.3 12.9l5.4 5.4-1.4 1.4-5.4-5.4A8 8 0 1 1 10 2Zm0 2a6 6 0 1 0 0 12 6 6 0 0 0 0-12Z"/></svg>
+      <input id="q" type="search" placeholder="Procurar produtos…" autocomplete="off" aria-label="Procurar produtos">
+    </label>
+    <select id="ordenar" aria-label="Ordenar">
+      <option value="ordem">Mais recentes</option>
+      <option value="preco-asc">Preço: mais baixo</option>
+      <option value="preco-desc">Preço: mais alto</option>
+      <option value="nome">Nome (A–Z)</option>
+    </select>
+  </div>
+  <div class="chips" role="tablist">
+    <button class="chip ativo" data-cat="">Todos <span>{{ todos.size }}</span></button>
+    {%- for c in site.data.categorias %}
+    {%- assign n = todos | where: "categoria", c | size %}
+    {%- if n > 0 %}<button class="chip" data-cat="{{ c }}">{{ c }} <span>{{ n }}</span></button>{% endif %}
+    {%- endfor %}
+  </div>
+  <div class="grelha" id="grelha-catalogo">
+    {%- for p in todos %}{% include card.html p=p i=forloop.index %}{% endfor %}
+  </div>
+  <p class="vazio" id="vazio" hidden>Nenhum produto encontrado. Experimente outra pesquisa ou fale connosco.</p>
+</section>

@@ -1,12 +1,16 @@
 {%- assign p = include.p -%}
-<a class="card" href="{{ p.url | relative_url }}" data-cat="{{ p.categoria }}" data-q="{{ p.title | append: ' ' | append: p.categoria | downcase | escape }}">
+<a class="card" href="{{ p.url | relative_url }}" data-cat="{{ p.categoria }}" data-preco="{{ p.preco | default: 0 }}" data-ordem="{{ include.i }}" data-nome="{{ p.title | downcase | escape }}" data-q="{{ p.title | append: ' ' | append: p.categoria | downcase | escape }}">
   <div class="card-img">
     {%- if p.imagens and p.imagens.size > 0 -%}
     <img src="{{ p.imagens[0] | relative_url }}" alt="{{ p.title | escape }}" loading="lazy" decoding="async">
     {%- else -%}<span class="sem-foto">Sem foto</span>{%- endif -%}
+    <span class="etiqueta">{{ p.categoria }}</span>
   </div>
   <div class="card-body">
     <h3>{{ p.title }}</h3>
-    <p class="preco">{% include preco.html v=p.preco %}</p>
+    <div class="card-rodape">
+      <p class="preco">{% include preco.html v=p.preco %}</p>
+      <span class="ver" aria-hidden="true">→</span>
+    </div>
   </div>
 </a>

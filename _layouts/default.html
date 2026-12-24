@@ -5,52 +5,88 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   {%- assign loja = site.data.loja -%}
   <title>{% if page.title %}{{ page.title }} | {% endif %}{{ loja.nome | default: site.title }}</title>
-  <meta name="description" content="{{ page.descricao_curta | default: site.description | strip_html | truncate: 155 | escape }}">
+  <meta name="description" content="{{ page.content | strip_html | strip_newlines | truncate: 155 | default: site.description | escape }}">
   {%- if page.visivel == false %}<meta name="robots" content="noindex">{% endif %}
   {%- if page.imagens and page.imagens.size > 0 %}
-  <meta property="og:image" content="{{ page.imagens[0] | absolute_url }}">{% endif %}
+  <meta property="og:image" content="{{ page.imagens[0] | absolute_url }}">{% else %}
+  <meta property="og:image" content="{{ '/assets/img/icone.png' | absolute_url }}">{% endif %}
   <meta property="og:title" content="{{ page.title | default: loja.nome | escape }}">
   <meta name="theme-color" content="#1d576c">
   <link rel="icon" type="image/png" sizes="32x32" href="{{ '/assets/img/favicon-32.png' | relative_url }}">
   <link rel="icon" type="image/png" sizes="158x158" href="{{ '/assets/img/icone.png' | relative_url }}">
   <link rel="apple-touch-icon" href="{{ '/assets/img/apple-touch-icon.png' | relative_url }}">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="{{ '/assets/css/style.css' | relative_url }}?v={{ site.time | date: '%s' }}">
 </head>
 <body>
   <header class="topo">
     <div class="wrap topo-in">
       <a class="marca" href="{{ '/' | relative_url }}"><img src="{{ '/assets/img/logotipo.png' | relative_url }}" alt="{{ loja.nome }}" width="142" height="48"></a>
-      {% include whatsapp.html texto="Fale connosco" titulo="" link="" %}
+      <div class="topo-acoes">
+        {% if loja.telefone != "" %}<a class="topo-tel" href="tel:{{ loja.telefone | remove: ' ' }}"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1Z"/></svg><span>{{ loja.telefone }}</span></a>{% endif %}
+        {% include whatsapp.html texto="WhatsApp" titulo="" link="" classe="btn btn-whats btn-peq" s=18 %}
+      </div>
     </div>
-    <nav class="wrap cats-nav" aria-label="Categorias">
-      <a href="{{ '/' | relative_url }}">Todos</a>
-      {%- for c in site.data.categorias %}
-      <a href="{{ '/' | relative_url }}?cat={{ c | url_encode }}">{{ c }}</a>
-      {%- endfor %}
+    <nav class="cats-nav" aria-label="Categorias">
+      <div class="wrap cats-in">
+        <a href="{{ '/' | relative_url }}#catalogo">Todos</a>
+        {%- for c in site.data.categorias %}
+        <a href="{{ '/' | relative_url }}?cat={{ c | url_encode }}#catalogo">{{ c }}</a>
+        {%- endfor %}
+      </div>
     </nav>
   </header>
-  <main class="wrap">
-    {{ content }}
-  </main>
-  <footer class="rodape" id="contactos">
-    <div class="wrap rodape-in">
+
+  {{ content }}
+
+  <section class="faixa-contacto">
+    <div class="wrap faixa-in">
       <div>
-        <img class="rodape-logo" src="{{ '/assets/img/icone.png' | relative_url }}" alt="" width="64" height="64"><strong>{{ loja.nome }}</strong>
+        <h2>Gostou de algum produto?</h2>
+        <p>Fale connosco e tiramos todas as dúvidas sobre preços e disponibilidade.</p>
+      </div>
+      <div class="faixa-botoes">
+        {% include whatsapp.html texto="Falar no WhatsApp" titulo="" link="" classe="btn btn-whats btn-grande" %}
+        {% if loja.telefone != "" %}<a class="btn btn-branco btn-grande" href="tel:{{ loja.telefone | remove: ' ' }}">Ligar {{ loja.telefone }}</a>{% endif %}
+      </div>
+    </div>
+  </section>
+
+  <footer class="rodape" id="contactos">
+    <div class="wrap rodape-grelha">
+      <div class="rodape-marca">
+        <img src="{{ '/assets/img/icone.png' | relative_url }}" alt="" width="72" height="72">
+        <strong>{{ loja.nome }}</strong>
         {% if loja.slogan != "" %}<p>{{ loja.slogan }}</p>{% endif %}
       </div>
-      <ul class="contactos">
-        {% if loja.telefone != "" %}<li>Telefone: <a href="tel:{{ loja.telefone | remove: ' ' }}">{{ loja.telefone }}</a></li>{% endif %}
-        {% if loja.telefone2 != "" %}<li>Telefone: <a href="tel:{{ loja.telefone2 | remove: ' ' }}">{{ loja.telefone2 }}</a></li>{% endif %}
-        {% if loja.whatsapp != "" %}<li>WhatsApp: <a href="https://wa.me/{{ loja.whatsapp | remove: '+' | remove: ' ' }}" target="_blank" rel="noopener">enviar mensagem</a>{% if loja.whatsapp2 != "" %} e <a href="https://wa.me/{{ loja.whatsapp2 | remove: '+' | remove: ' ' }}" target="_blank" rel="noopener">segundo número</a>{% endif %}</li>{% endif %}
-        {% if loja.email != "" %}<li>Email: <a href="mailto:{{ loja.email }}">{{ loja.email }}</a></li>{% endif %}
-        {% if loja.morada != "" %}<li>{{ loja.morada }}</li>{% endif %}
-        {% if loja.horario != "" %}<li>{{ loja.horario }}</li>{% endif %}
-        {% if loja.instagram != "" %}<li><a href="{{ loja.instagram }}" target="_blank" rel="noopener">Instagram</a></li>{% endif %}
-        {% if loja.facebook != "" %}<li><a href="{{ loja.facebook }}" target="_blank" rel="noopener">Facebook</a></li>{% endif %}
-      </ul>
+      <div>
+        <h3>Categorias</h3>
+        <ul>
+          {%- for c in site.data.categorias %}
+          <li><a href="{{ '/' | relative_url }}?cat={{ c | url_encode }}#catalogo">{{ c }}</a></li>
+          {%- endfor %}
+        </ul>
+      </div>
+      <div>
+        <h3>Contactos</h3>
+        <ul>
+          {% if loja.telefone != "" %}<li>Telefone: <a href="tel:{{ loja.telefone | remove: ' ' }}">{{ loja.telefone }}</a></li>{% endif %}
+          {% if loja.telefone2 != "" %}<li>Telemóvel: <a href="tel:{{ loja.telefone2 | remove: ' ' }}">{{ loja.telefone2 }}</a></li>{% endif %}
+          {% if loja.whatsapp != "" %}<li>WhatsApp: <a href="https://wa.me/{{ loja.whatsapp | remove: '+' | remove: ' ' }}" target="_blank" rel="noopener">enviar mensagem</a></li>{% endif %}
+          {% if loja.email != "" %}<li>Email: <a href="mailto:{{ loja.email }}">{{ loja.email }}</a></li>{% endif %}
+          {% if loja.morada != "" %}<li>{{ loja.morada }}</li>{% endif %}
+          {% if loja.horario != "" %}<li>{{ loja.horario }}</li>{% endif %}
+          {% if loja.instagram != "" %}<li><a href="{{ loja.instagram }}" target="_blank" rel="noopener">Instagram</a></li>{% endif %}
+          {% if loja.facebook != "" %}<li><a href="{{ loja.facebook }}" target="_blank" rel="noopener">Facebook</a></li>{% endif %}
+        </ul>
+      </div>
     </div>
-    <p class="wrap copy">© {{ site.time | date: "%Y" }} {{ loja.nome }}. Os preços podem mudar sem aviso.</p>
+    <div class="wrap copy">© {{ site.time | date: "%Y" }} {{ loja.nome }}. Os preços podem mudar sem aviso.</div>
   </footer>
+
+  {% assign link_pag = page.url | absolute_url %}{% include whatsapp.html texto="-" titulo=page.title link=link_pag classe="whats-flutuante" aria="Falar no WhatsApp" s=30 %}
   <script src="{{ '/assets/js/loja.js' | relative_url }}?v={{ site.time | date: '%s' }}" defer></script>
 </body>
 </html>

@@ -2,44 +2,71 @@
 layout: default
 ---
 {%- assign loja = site.data.loja -%}
-<nav class="migalhas"><a href="{{ '/' | relative_url }}">Início</a> › <a href="{{ '/' | relative_url }}?cat={{ page.categoria | url_encode }}">{{ page.categoria }}</a></nav>
-<article class="produto">
-  <div class="galeria">
-    {%- if page.imagens and page.imagens.size > 0 %}
-    <div class="foto-principal"><img id="foto" src="{{ page.imagens[0] | relative_url }}" alt="{{ page.title | escape }}"></div>
-    {%- if page.imagens.size > 1 %}
-    <div class="miniaturas">
-      {%- for img in page.imagens %}
-      <button type="button" class="mini{% if forloop.first %} ativo{% endif %}" data-src="{{ img | relative_url }}" aria-label="Foto {{ forloop.index }}"><img src="{{ img | relative_url }}" alt="" loading="lazy"></button>
-      {%- endfor %}
+{%- assign link_abs = page.url | absolute_url -%}
+<div class="wrap">
+  <nav class="migalhas"><a href="{{ '/' | relative_url }}">Início</a><span>›</span><a href="{{ '/' | relative_url }}?cat={{ page.categoria | url_encode }}#catalogo">{{ page.categoria }}</a><span>›</span><em>{{ page.title }}</em></nav>
+  <article class="produto">
+    <div class="galeria">
+      {%- if page.imagens and page.imagens.size > 0 %}
+      <div class="galeria-palco">
+        <div class="galeria-trilho" id="trilho">
+          {%- for img in page.imagens %}
+          <div class="galeria-slide"><img src="{{ img | relative_url }}" alt="{{ page.title | escape }} – foto {{ forloop.index }}"{% unless forloop.first %} loading="lazy"{% endunless %}></div>
+          {%- endfor %}
+        </div>
+        {%- if page.imagens.size > 1 %}
+        <button class="gal-seta gal-ant" type="button" aria-label="Foto anterior">‹</button>
+        <button class="gal-seta gal-seg" type="button" aria-label="Foto seguinte">›</button>
+        <span class="gal-contador" id="contador">1 / {{ page.imagens.size }}</span>
+        {%- endif %}
+      </div>
+      {%- if page.imagens.size > 1 %}
+      <div class="miniaturas">
+        {%- for img in page.imagens %}
+        <button type="button" class="mini{% if forloop.first %} ativo{% endif %}" data-i="{{ forloop.index0 }}" aria-label="Ver foto {{ forloop.index }}"><img src="{{ img | relative_url }}" alt="" loading="lazy"></button>
+        {%- endfor %}
+      </div>
+      {%- endif %}
+      {%- else %}<div class="galeria-palco sem-foto">Sem foto</div>{% endif %}
     </div>
-    {%- endif %}
-    {%- else %}<div class="foto-principal sem-foto">Sem foto</div>{% endif %}
-  </div>
-  <div class="info">
-    <p class="cat">{{ page.categoria }}</p>
-    <h1>{{ page.title }}</h1>
-    <p class="preco grande">{% include preco.html v=page.preco %}</p>
-    <div class="acoes">
-      {% assign link_abs = page.url | absolute_url %}{% capture t1 %}WhatsApp {{ loja.telefone }}{% endcapture %}{% capture t2 %}WhatsApp {{ loja.telefone2 }}{% endcapture %}
-      {% include whatsapp.html titulo=page.title link=link_abs %}
-      {% if loja.whatsapp2 != "" %}{% include whatsapp.html num=loja.whatsapp2 sec=true titulo=page.title link=link_abs texto=t2 %}{% endif %}
-      {% if loja.telefone != "" %}<a class="btn btn-sec" href="tel:{{ loja.telefone | remove: ' ' }}">Ligar {{ loja.telefone }}</a>{% endif %}
-      {% if loja.telefone2 != "" %}<a class="btn btn-sec" href="tel:{{ loja.telefone2 | remove: ' ' }}">Ligar {{ loja.telefone2 }}</a>{% endif %}
-      {% if loja.whatsapp == "" and loja.telefone == "" %}<a class="btn btn-sec" href="#contactos">Contactos da loja</a>{% endif %}
+
+    <div class="info">
+      <a class="etiqueta etiqueta-link" href="{{ '/' | relative_url }}?cat={{ page.categoria | url_encode }}#catalogo">{{ page.categoria }}</a>
+      <h1>{{ page.title }}</h1>
+      <div class="caixa-preco">
+        <span class="caixa-preco-rotulo">Preço</span>
+        <p class="preco grande">{% include preco.html v=page.preco %}</p>
+      </div>
+      <div class="acoes">
+        {% include whatsapp.html titulo=page.title link=link_abs classe="btn btn-whats btn-grande btn-bloco" texto="Pedir pelo WhatsApp" %}
+        <div class="acoes-ligar">
+          {% if loja.telefone != "" %}<a class="btn btn-contorno" href="tel:{{ loja.telefone | remove: ' ' }}">Ligar {{ loja.telefone }}</a>{% endif %}
+          {% if loja.telefone2 != "" %}<a class="btn btn-contorno" href="tel:{{ loja.telefone2 | remove: ' ' }}">Ligar {{ loja.telefone2 }}</a>{% endif %}
+        </div>
+        {% if loja.whatsapp == "" and loja.telefone == "" %}<a class="btn btn-contorno" href="#contactos">Contactos da loja</a>{% endif %}
+      </div>
+      <ul class="vantagens">
+        <li>Respondemos pelo WhatsApp</li>
+        <li>Confirme o preço e a disponibilidade antes de vir à loja</li>
+      </ul>
     </div>
-    {%- if content != "" %}
+  </article>
+
+  {%- if content != "" %}
+  <section class="descricao-cartao">
+    <h2>Descrição</h2>
     <div class="descricao">{{ content }}</div>
-    {%- endif %}
-  </div>
-</article>
-{%- assign rel = site.produtos | where: "visivel", true | where: "categoria", page.categoria | sort: "ordem" -%}
-{%- if rel.size > 1 %}
-<section class="relacionados">
-  <h2>Também em {{ page.categoria }}</h2>
-  <div class="grelha">
-    {%- assign k = 0 -%}
-    {%- for p in rel -%}{%- if p.url != page.url and k < 4 -%}{% include card.html p=p %}{%- assign k = k | plus: 1 -%}{%- endif -%}{%- endfor -%}
-  </div>
-</section>
-{%- endif %}
+  </section>
+  {%- endif %}
+
+  {%- assign rel = site.produtos | where: "visivel", true | where: "categoria", page.categoria | sort: "ordem" -%}
+  {%- if rel.size > 1 %}
+  <section class="secao">
+    <div class="secao-topo"><h2>Também em {{ page.categoria }}</h2></div>
+    <div class="grelha">
+      {%- assign k = 0 -%}
+      {%- for p in rel -%}{%- if p.url != page.url and k < 4 -%}{% include card.html p=p i=forloop.index %}{%- assign k = k | plus: 1 -%}{%- endif -%}{%- endfor -%}
+    </div>
+  </section>
+  {%- endif %}
+</div>
