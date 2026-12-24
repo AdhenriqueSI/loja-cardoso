@@ -5,27 +5,12 @@ layout: default
 {%- assign todos = site.produtos | where: "visivel", true | sort: "ordem" -%}
 {%- assign destaques = todos | where: "destaque", true -%}
 
-<section class="hero">
-  <div class="wrap hero-in">
-    <div class="hero-banner">
-      <img src="{{ '/assets/img/banner-1600.webp' | relative_url }}"
-           srcset="{{ '/assets/img/banner-900.webp' | relative_url }} 900w, {{ '/assets/img/banner-1600.webp' | relative_url }} 1600w"
-           sizes="(min-width: 1240px) 1160px, 100vw" width="1600" height="901"
-           alt="{{ loja.nome }}: loja na Praia, Rua Pedonal 5 de Julho. Garantimos o melhor preço." fetchpriority="high">
-    </div>
-    <div class="hero-texto">
-      <div>
-        <span class="hero-pill">{{ todos.size }} produtos · {{ site.data.categorias.size }} categorias</span>
-        <h1>{{ loja.nome }}</h1>
-        <p class="hero-frase">{{ loja.slogan }}</p>
-      </div>
-      <div class="hero-botoes">
-        <a class="btn btn-verde btn-grande" href="#catalogo">Ver produtos</a>
-        {% include whatsapp.html texto="Falar connosco" titulo="" link="" classe="btn btn-vidro btn-grande" %}
-      </div>
-    </div>
-  </div>
-  <svg class="hero-onda" viewBox="0 0 1440 80" preserveAspectRatio="none" aria-hidden="true"><path fill="currentColor" d="M0 50c240 40 480 40 720 10s480-40 720 0v20H0z"/></svg>
+<section class="banner-topo">
+  <h1 class="so-leitor">{{ loja.nome }} – {{ loja.slogan }}</h1>
+  <img src="{{ '/assets/img/banner-1600.webp' | relative_url }}"
+       srcset="{{ '/assets/img/banner-900.webp' | relative_url }} 900w, {{ '/assets/img/banner-1600.webp' | relative_url }} 1600w"
+       sizes="(min-width: 1240px) 1200px, 100vw" width="1600" height="901"
+       alt="{{ loja.nome }}: loja na Praia, Rua Pedonal 5 de Julho. Garantimos o melhor preço." fetchpriority="high">
 </section>
 
 <section class="wrap secao">
