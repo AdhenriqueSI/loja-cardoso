@@ -21,8 +21,11 @@ layout: default
     <h1>{{ page.title }}</h1>
     <p class="preco grande">{% include preco.html v=page.preco %}</p>
     <div class="acoes">
-      {% assign link_abs = page.url | absolute_url %}{% include whatsapp.html titulo=page.title link=link_abs %}
+      {% assign link_abs = page.url | absolute_url %}{% capture t1 %}WhatsApp {{ loja.telefone }}{% endcapture %}{% capture t2 %}WhatsApp {{ loja.telefone2 }}{% endcapture %}
+      {% include whatsapp.html titulo=page.title link=link_abs %}
+      {% if loja.whatsapp2 != "" %}{% include whatsapp.html num=loja.whatsapp2 sec=true titulo=page.title link=link_abs texto=t2 %}{% endif %}
       {% if loja.telefone != "" %}<a class="btn btn-sec" href="tel:{{ loja.telefone | remove: ' ' }}">Ligar {{ loja.telefone }}</a>{% endif %}
+      {% if loja.telefone2 != "" %}<a class="btn btn-sec" href="tel:{{ loja.telefone2 | remove: ' ' }}">Ligar {{ loja.telefone2 }}</a>{% endif %}
       {% if loja.whatsapp == "" and loja.telefone == "" %}<a class="btn btn-sec" href="#contactos">Contactos da loja</a>{% endif %}
     </div>
     {%- if content != "" %}

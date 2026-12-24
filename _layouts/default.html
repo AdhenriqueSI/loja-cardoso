@@ -37,7 +37,8 @@
       </div>
       <ul class="contactos">
         {% if loja.telefone != "" %}<li>Telefone: <a href="tel:{{ loja.telefone | remove: ' ' }}">{{ loja.telefone }}</a></li>{% endif %}
-        {% if loja.whatsapp != "" %}<li>WhatsApp: <a href="https://wa.me/{{ loja.whatsapp | remove: '+' | remove: ' ' }}" target="_blank" rel="noopener">{{ loja.whatsapp }}</a></li>{% endif %}
+        {% if loja.telefone2 != "" %}<li>Telefone: <a href="tel:{{ loja.telefone2 | remove: ' ' }}">{{ loja.telefone2 }}</a></li>{% endif %}
+        {% if loja.whatsapp != "" %}<li>WhatsApp: <a href="https://wa.me/{{ loja.whatsapp | remove: '+' | remove: ' ' }}" target="_blank" rel="noopener">enviar mensagem</a>{% if loja.whatsapp2 != "" %} e <a href="https://wa.me/{{ loja.whatsapp2 | remove: '+' | remove: ' ' }}" target="_blank" rel="noopener">segundo número</a>{% endif %}</li>{% endif %}
         {% if loja.email != "" %}<li>Email: <a href="mailto:{{ loja.email }}">{{ loja.email }}</a></li>{% endif %}
         {% if loja.morada != "" %}<li>{{ loja.morada }}</li>{% endif %}
         {% if loja.horario != "" %}<li>{{ loja.horario }}</li>{% endif %}

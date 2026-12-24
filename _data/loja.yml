@@ -2,9 +2,11 @@
 nome: Loja Cardoso
 slogan: Tecnologia, música, bicicletas e carros elétricos para crianças.
 # Número de WhatsApp só com algarismos e o indicativo, sem + nem espaços (ex.: 2389999999).
-whatsapp: ""
-telefone: ""
-email: ""
+whatsapp: "2389549678"
+whatsapp2: ""
+telefone: "+238 261 82 56"
+telefone2: "+238 954 96 78"
+email: "loja.cardoso@outlook.com"
 morada: ""
 horario: ""
 instagram: ""

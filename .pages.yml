@@ -68,7 +68,12 @@ content:
         label: WhatsApp
         description: Só algarismos com o indicativo, sem + nem espaços (ex. 2389999999). Liga os botões "Pedir pelo WhatsApp".
         type: string
+      - name: whatsapp2
+        label: Segundo WhatsApp (opcional)
+        description: Mesmo formato, só algarismos com o indicativo.
+        type: string
       - { name: telefone, label: Telefone, type: string }
+      - { name: telefone2, label: Segundo telefone (opcional), type: string }
       - { name: email, label: Email, type: string }
       - { name: morada, label: Morada, type: string }
       - { name: horario, label: Horário, type: string }
