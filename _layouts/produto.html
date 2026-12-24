@@ -52,7 +52,7 @@ layout: default
     </div>
   </article>
 
-  {%- if content != "" %}
+  {%- assign desc = content | strip -%}{%- if desc != "" %}
   <section class="descricao-cartao">
     <h2>Descrição</h2>
     <div class="descricao">{{ content }}</div>
