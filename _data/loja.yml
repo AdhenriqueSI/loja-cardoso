@@ -1,0 +1,11 @@
+# Dados da loja. Podes mudar tudo isto no painel, em "Dados da loja".
+nome: Loja Cardoso
+slogan: Tecnologia, música, bicicletas e carros elétricos para crianças.
+# Número de WhatsApp só com algarismos e o indicativo, sem + nem espaços (ex.: 2389999999).
+whatsapp: ""
+telefone: ""
+email: ""
+morada: ""
+horario: ""
+instagram: ""
+facebook: ""

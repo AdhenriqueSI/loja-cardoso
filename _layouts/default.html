@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="{{ site.lang }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  {%- assign loja = site.data.loja -%}
+  <title>{% if page.title %}{{ page.title }} | {% endif %}{{ loja.nome | default: site.title }}</title>
+  <meta name="description" content="{{ page.descricao_curta | default: site.description | strip_html | truncate: 155 | escape }}">
+  {%- if page.visivel == false %}<meta name="robots" content="noindex">{% endif %}
+  {%- if page.imagens and page.imagens.size > 0 %}
+  <meta property="og:image" content="{{ page.imagens[0] | absolute_url }}">{% endif %}
+  <meta property="og:title" content="{{ page.title | default: loja.nome | escape }}">
+  <meta name="theme-color" content="#14213d">
+  <link rel="stylesheet" href="{{ '/assets/css/style.css' | relative_url }}">
+</head>
+<body>
+  <header class="topo">
+    <div class="wrap topo-in">
+      <a class="marca" href="{{ '/' | relative_url }}"><span class="marca-icon">C</span>{{ loja.nome }}</a>
+      {% include whatsapp.html texto="Fale connosco" titulo="" link="" %}
+    </div>
+    <nav class="wrap cats-nav" aria-label="Categorias">
+      <a href="{{ '/' | relative_url }}">Todos</a>
+      {%- for c in site.data.categorias %}
+      <a href="{{ '/' | relative_url }}?cat={{ c | url_encode }}">{{ c }}</a>
+      {%- endfor %}
+    </nav>
+  </header>
+  <main class="wrap">
+    {{ content }}
+  </main>
+  <footer class="rodape" id="contactos">
+    <div class="wrap rodape-in">
+      <div>
+        <strong>{{ loja.nome }}</strong>
+        {% if loja.slogan != "" %}<p>{{ loja.slogan }}</p>{% endif %}
+      </div>
+      <ul class="contactos">
+        {% if loja.telefone != "" %}<li>Telefone: <a href="tel:{{ loja.telefone | remove: ' ' }}">{{ loja.telefone }}</a></li>{% endif %}
+        {% if loja.whatsapp != "" %}<li>WhatsApp: <a href="https://wa.me/{{ loja.whatsapp | remove: '+' | remove: ' ' }}" target="_blank" rel="noopener">{{ loja.whatsapp }}</a></li>{% endif %}
+        {% if loja.email != "" %}<li>Email: <a href="mailto:{{ loja.email }}">{{ loja.email }}</a></li>{% endif %}
+        {% if loja.morada != "" %}<li>{{ loja.morada }}</li>{% endif %}
+        {% if loja.horario != "" %}<li>{{ loja.horario }}</li>{% endif %}
+        {% if loja.instagram != "" %}<li><a href="{{ loja.instagram }}" target="_blank" rel="noopener">Instagram</a></li>{% endif %}
+        {% if loja.facebook != "" %}<li><a href="{{ loja.facebook }}" target="_blank" rel="noopener">Facebook</a></li>{% endif %}
+      </ul>
+    </div>
+    <p class="wrap copy">© {{ site.time | date: "%Y" }} {{ loja.nome }}. Os preços podem mudar sem aviso.</p>
+  </footer>
+  <script src="{{ '/assets/js/loja.js' | relative_url }}" defer></script>
+</body>
+</html>

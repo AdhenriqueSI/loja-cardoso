@@ -1,0 +1,12 @@
+{%- assign p = include.p -%}
+<a class="card" href="{{ p.url | relative_url }}" data-cat="{{ p.categoria }}" data-q="{{ p.title | append: ' ' | append: p.categoria | downcase | escape }}">
+  <div class="card-img">
+    {%- if p.imagens and p.imagens.size > 0 -%}
+    <img src="{{ p.imagens[0] | relative_url }}" alt="{{ p.title | escape }}" loading="lazy" decoding="async">
+    {%- else -%}<span class="sem-foto">Sem foto</span>{%- endif -%}
+  </div>
+  <div class="card-body">
+    <h3>{{ p.title }}</h3>
+    <p class="preco">{% include preco.html v=p.preco %}</p>
+  </div>
+</a>

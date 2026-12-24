@@ -1,0 +1,76 @@
+# Configuração do painel Pages CMS (https://app.pagescms.org)
+media:
+  input: assets/produtos
+  output: /assets/produtos
+content:
+  - name: produtos
+    label: Produtos
+    type: collection
+    path: _produtos
+    filename: "{primary}.md"
+    view:
+      primary: title
+      fields: [ title, preco, categoria, visivel ]
+      sort: [ title ]
+      search: [ title, categoria ]
+    fields:
+      - name: title
+        label: Nome do produto
+        type: string
+        required: true
+      - name: preco
+        label: Preço (CVE)
+        description: Só o número, sem pontos nem espaços. 0 mostra "Preço sob consulta".
+        type: number
+        required: true
+      - name: categoria
+        label: Categoria
+        type: select
+        required: true
+        options:
+          values:
+            - Smartphones & Tablets
+            - Computadores & Acessórios
+            - Games & Acessórios
+            - Áudio & Vídeo
+            - Instrumentos
+            - Bicicletas
+            - Carros Elétricos
+      - name: imagens
+        label: Fotos
+        description: A primeira foto aparece no catálogo.
+        type: image
+        list: true
+      - name: visivel
+        label: Mostrar na loja
+        type: boolean
+        default: true
+      - name: destaque
+        label: Pôr em destaque no topo
+        type: boolean
+        default: false
+      - name: ordem
+        label: Ordem (opcional)
+        description: Número menor aparece primeiro. Deixa vazio para o produto aparecer no início.
+        type: number
+      - name: body
+        label: Descrição
+        type: rich-text
+  - name: loja
+    label: Dados da loja
+    type: file
+    path: _data/loja.yml
+    format: yaml
+    fields:
+      - { name: nome, label: Nome da loja, type: string }
+      - { name: slogan, label: Frase de apresentação, type: string }
+      - name: whatsapp
+        label: WhatsApp
+        description: Só algarismos com o indicativo, sem + nem espaços (ex. 2389999999). Liga os botões "Pedir pelo WhatsApp".
+        type: string
+      - { name: telefone, label: Telefone, type: string }
+      - { name: email, label: Email, type: string }
+      - { name: morada, label: Morada, type: string }
+      - { name: horario, label: Horário, type: string }
+      - { name: instagram, label: Link do Instagram, type: string }
+      - { name: facebook, label: Link do Facebook, type: string }

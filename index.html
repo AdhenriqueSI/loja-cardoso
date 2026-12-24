@@ -1,0 +1,33 @@
+---
+layout: default
+---
+{%- assign todos = site.produtos | where: "visivel", true | sort: "ordem" -%}
+{%- assign destaques = todos | where: "destaque", true -%}
+<section class="hero">
+  <h1>{{ site.data.loja.nome }}</h1>
+  <p>{{ site.data.loja.slogan }}</p>
+  <div class="pesquisa">
+    <input id="q" type="search" placeholder="Procurar produtos…" autocomplete="off" aria-label="Procurar produtos">
+  </div>
+</section>
+
+{%- if destaques.size > 0 %}
+<section id="destaques">
+  <h2>Em destaque</h2>
+  <div class="grelha">{% for p in destaques %}{% include card.html p=p %}{% endfor %}</div>
+</section>
+{%- endif %}
+
+<div class="chips" role="tablist">
+  <button class="chip ativo" data-cat="">Todos</button>
+  {%- for c in site.data.categorias %}
+  {%- assign n = todos | where: "categoria", c | size %}
+  {%- if n > 0 %}<button class="chip" data-cat="{{ c }}">{{ c }} <span>{{ n }}</span></button>{% endif %}
+  {%- endfor %}
+</div>
+
+<p class="contagem" id="contagem">{{ todos.size }} produtos</p>
+<div class="grelha" id="catalogo">
+  {%- for p in todos %}{% include card.html p=p %}{% endfor %}
+</div>
+<p class="vazio" id="vazio" hidden>Nenhum produto encontrado.</p>

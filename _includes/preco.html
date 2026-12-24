@@ -1,0 +1,5 @@
+{%- assign v = include.v | default: 0 | round -%}
+{%- if v == 0 -%}Preço sob consulta{%- else -%}
+{%- assign s = v | append: "" -%}{%- assign n = s.size -%}{%- assign chars = s | split: "" -%}{%- assign out = "" -%}
+{%- for c in chars -%}{%- assign rem = n | minus: forloop.index0 | modulo: 3 -%}{%- if forloop.index0 > 0 and rem == 0 -%}{%- assign out = out | append: "&#8239;" -%}{%- endif -%}{%- assign out = out | append: c -%}{%- endfor -%}
+{{- out }} CVE{%- endif -%}
