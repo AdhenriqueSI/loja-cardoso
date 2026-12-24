@@ -10,13 +10,16 @@
   {%- if page.imagens and page.imagens.size > 0 %}
   <meta property="og:image" content="{{ page.imagens[0] | absolute_url }}">{% endif %}
   <meta property="og:title" content="{{ page.title | default: loja.nome | escape }}">
-  <meta name="theme-color" content="#14213d">
+  <meta name="theme-color" content="#1d576c">
+  <link rel="icon" type="image/png" sizes="32x32" href="{{ '/assets/img/favicon-32.png' | relative_url }}">
+  <link rel="icon" type="image/png" sizes="158x158" href="{{ '/assets/img/icone.png' | relative_url }}">
+  <link rel="apple-touch-icon" href="{{ '/assets/img/apple-touch-icon.png' | relative_url }}">
   <link rel="stylesheet" href="{{ '/assets/css/style.css' | relative_url }}">
 </head>
 <body>
   <header class="topo">
     <div class="wrap topo-in">
-      <a class="marca" href="{{ '/' | relative_url }}"><span class="marca-icon">C</span>{{ loja.nome }}</a>
+      <a class="marca" href="{{ '/' | relative_url }}"><img src="{{ '/assets/img/logotipo.png' | relative_url }}" alt="{{ loja.nome }}" width="142" height="48"></a>
       {% include whatsapp.html texto="Fale connosco" titulo="" link="" %}
     </div>
     <nav class="wrap cats-nav" aria-label="Categorias">
@@ -32,7 +35,7 @@
   <footer class="rodape" id="contactos">
     <div class="wrap rodape-in">
       <div>
-        <strong>{{ loja.nome }}</strong>
+        <img class="rodape-logo" src="{{ '/assets/img/icone.png' | relative_url }}" alt="" width="64" height="64"><strong>{{ loja.nome }}</strong>
         {% if loja.slogan != "" %}<p>{{ loja.slogan }}</p>{% endif %}
       </div>
       <ul class="contactos">

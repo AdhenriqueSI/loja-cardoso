@@ -1,4 +1,4 @@
-:root{--azul:#14213d;--laranja:#f77f00;--laranja-esc:#d96f00;--fundo:#f6f7fb;--texto:#1d2433;--suave:#667085;--borda:#e4e7ec;--verde:#1fa855;--raio:14px}
+:root{--azul:#1d576c;--laranja:#5bb534;--laranja-esc:#2f7d1a;--fundo:#f6f7fb;--texto:#1d2433;--suave:#667085;--borda:#e4e7ec;--verde:#1fa855;--raio:14px}
 [hidden]{display:none!important}
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
@@ -6,19 +6,19 @@ body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-s
 a{color:inherit}
 img{max-width:100%;display:block}
 .wrap{max-width:1180px;margin:0 auto;padding:0 16px}
-.topo{background:var(--azul);color:#fff;position:sticky;top:0;z-index:10;box-shadow:0 2px 10px rgba(0,0,0,.15)}
+.topo{background:#fff;color:var(--azul);border-bottom:3px solid var(--laranja);position:sticky;top:0;z-index:10;box-shadow:0 2px 10px rgba(0,0,0,.15)}
 .topo-in{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-top:12px;padding-bottom:8px}
-.marca{display:flex;align-items:center;gap:10px;font-weight:800;font-size:1.25rem;text-decoration:none;letter-spacing:.2px}
-.marca-icon{display:grid;place-items:center;width:34px;height:34px;border-radius:10px;background:var(--laranja);color:#fff;font-weight:900}
+.marca{display:flex;align-items:center;text-decoration:none}
+.marca img{height:48px;width:auto}
 .cats-nav{display:flex;gap:6px;overflow-x:auto;padding-bottom:10px;scrollbar-width:none}
 .cats-nav::-webkit-scrollbar{display:none}
-.cats-nav a{flex:0 0 auto;text-decoration:none;font-size:.88rem;padding:6px 12px;border-radius:999px;background:rgba(255,255,255,.1)}
-.cats-nav a:hover{background:rgba(255,255,255,.22)}
+.cats-nav a{flex:0 0 auto;text-decoration:none;font-size:.88rem;padding:6px 12px;border-radius:999px;background:#eaf2f5;color:var(--azul);font-weight:600}
+.cats-nav a:hover{background:var(--azul);color:#fff}
 .hero{text-align:center;padding:28px 0 12px}
 .hero h1{margin:0 0 4px;font-size:clamp(1.6rem,4vw,2.4rem);color:var(--azul)}
 .hero p{margin:0 0 16px;color:var(--suave)}
 .pesquisa input{width:100%;max-width:560px;font-size:1rem;padding:13px 18px;border:1px solid var(--borda);border-radius:999px;background:#fff;outline:none;box-shadow:0 1px 3px rgba(16,24,40,.06)}
-.pesquisa input:focus{border-color:var(--laranja);box-shadow:0 0 0 3px rgba(247,127,0,.18)}
+.pesquisa input:focus{border-color:var(--laranja);box-shadow:0 0 0 3px rgba(91,181,52,.2)}
 .chips{display:flex;gap:8px;overflow-x:auto;padding:14px 0 4px;scrollbar-width:none}
 .chips::-webkit-scrollbar{display:none}
 .chip{flex:0 0 auto;border:1px solid var(--borda);background:#fff;padding:8px 14px;border-radius:999px;font-size:.9rem;cursor:pointer;color:var(--texto)}
@@ -69,3 +69,4 @@ h2{color:var(--azul);font-size:1.25rem;margin:24px 0 12px}
 .contactos{list-style:none;margin:0;padding:0;display:grid;gap:4px}
 .copy{font-size:.8rem;color:#8e9ab5;margin-top:18px}
 .btn-whats-sec{background:#e7f7ee;color:#137a3d}
+.rodape-logo{display:block;background:#fff;border-radius:12px;padding:4px;margin-bottom:8px}
