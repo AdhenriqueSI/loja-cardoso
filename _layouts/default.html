@@ -5,12 +5,37 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   {%- assign loja = site.data.loja -%}
   <title>{% if page.title %}{{ page.title }} | {% endif %}{{ loja.nome | default: site.title }}</title>
-  <meta name="description" content="{{ page.content | strip_html | strip_newlines | truncate: 155 | default: site.description | escape }}">
-  {%- if page.visivel == false %}<meta name="robots" content="noindex">{% endif %}
-  {%- if page.imagens and page.imagens.size > 0 %}
-  <meta property="og:image" content="{{ page.imagens[0] | absolute_url }}">{% else %}
-  <meta property="og:image" content="{{ '/assets/img/icone.png' | absolute_url }}">{% endif %}
-  <meta property="og:title" content="{{ page.title | default: loja.nome | escape }}">
+  {%- if page.collection == "produtos" -%}
+    {%- capture meta_desc -%}{{ page.content | markdownify | strip_html | strip_newlines }}{%- endcapture -%}
+    {%- assign meta_desc = meta_desc | normalize_whitespace | strip | truncate: 160 -%}
+    {%- if meta_desc == "" -%}{%- capture meta_desc -%}{{ page.title }} na {{ loja.nome }}, Praia. Peça pelo WhatsApp.{%- endcapture -%}{%- endif -%}
+    {%- capture meta_titulo -%}{{ page.title }} – {% include preco.html v=page.preco %}{%- endcapture -%}{%- assign meta_titulo = meta_titulo | replace: "&#8239;", " " -%}
+    {%- if page.imagens and page.imagens.size > 0 -%}{%- assign meta_img = page.imagens[0] | absolute_url -%}{%- else -%}{%- assign meta_img = '/assets/img/banner-og.jpg' | absolute_url -%}{%- endif -%}
+    {%- assign meta_tipo = "product" -%}
+  {%- else -%}
+    {%- assign meta_desc = site.description -%}
+    {%- capture meta_titulo -%}{{ loja.nome }} – {{ loja.slogan }}{%- endcapture -%}
+    {%- assign meta_img = '/assets/img/banner-og.jpg' | absolute_url -%}
+    {%- assign meta_tipo = "website" -%}
+  {%- endif %}
+  <meta name="description" content="{{ meta_desc | escape }}">
+  {%- if page.visivel == false %}
+  <meta name="robots" content="noindex">{% endif %}
+  <link rel="canonical" href="{{ page.url | absolute_url }}">
+  <meta property="og:type" content="{{ meta_tipo }}">
+  <meta property="og:site_name" content="{{ loja.nome | escape }}">
+  <meta property="og:locale" content="pt_PT">
+  <meta property="og:title" content="{{ meta_titulo | escape }}">
+  <meta property="og:description" content="{{ meta_desc | escape }}">
+  <meta property="og:url" content="{{ page.url | absolute_url }}">
+  <meta property="og:image" content="{{ meta_img }}">
+  {%- unless page.collection == "produtos" %}
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="676">{% endunless %}
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="{{ meta_titulo | escape }}">
+  <meta name="twitter:description" content="{{ meta_desc | escape }}">
+  <meta name="twitter:image" content="{{ meta_img }}">
   <meta name="theme-color" content="#1d576c">
   <link rel="icon" type="image/png" sizes="32x32" href="{{ '/assets/img/favicon-32.png' | relative_url }}">
   <link rel="icon" type="image/png" sizes="158x158" href="{{ '/assets/img/icone.png' | relative_url }}">
