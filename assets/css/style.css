@@ -1,4 +1,5 @@
 :root{--azul:#14213d;--laranja:#f77f00;--laranja-esc:#d96f00;--fundo:#f6f7fb;--texto:#1d2433;--suave:#667085;--borda:#e4e7ec;--verde:#1fa855;--raio:14px}
+[hidden]{display:none!important}
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
 body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:var(--texto);background:var(--fundo);line-height:1.5}
